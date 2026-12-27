@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBIT · Faculty attendance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#122744;font:15px/1.5 "Segoe UI",sans-serif}button,input,select{font:inherit;border:1px solid #d5dfe7;background:white;color:inherit;border-radius:9px;padding:11px 14px}button,select,input[type=checkbox]{cursor:pointer}button,label,strong{font-weight:600}button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:default}button.primary{background:#096d61;color:white;border:none;padding:14px 24px}h1{font-size:34px;letter-spacing:-1px;line-height:1.15;margin:10px 0}p,small{color:#596d81}label{display:grid;gap:7px;font-size:14px}input,select{min-width:0;font-weight:400}input:focus,select:focus{outline:2px solid #39ad98} [hidden]{display:none!important}
+#login{display:grid;grid-template-columns:51% auto;min-height:100vh;background:white}.hero{position:relative;overflow:hidden;padding:8vh 6vw;color:white;background:radial-gradient(ellipse at 75% 90%,#166765,transparent 62%),#102947}.brand{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:700;letter-spacing:1px}.logo{width:48px;height:48px;padding:9px;background:#86edcb;color:#123954;border-radius:14px}.hero h1{font-size:clamp(32px,3.6vw,72px);margin-top:16vh;font-weight:600;letter-spacing:-.035em}.hero span{color:#92ebce}.campus{position:absolute;bottom:0;left:0;width:100%;max-height:43vh}form{margin:auto;width:min(80%,395px);padding:50px 0}form label{margin:24px 0 8px}form input{padding:15px;font-size:16px;width:100%}form .primary{width:100%;margin:18px 0;font-size:16px}form small{display:block;text-align:center}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;color:#097263}.pass{position:relative}.pass button{position:absolute;right:4px;bottom:5px;border:none;color:#096d61}.pass input{padding-right:68px}#error{color:#ad3445}header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{background:#102947;color:white;padding:17px 6%}header button{background:transparent;border-color:#688096}main{max-width:1160px;margin:35px auto;padding:0 20px}.card,footer,dialog{background:white;border:1px solid #dee6ef;border-radius:15px;box-shadow:0 5px 18px #12345606;overflow:hidden}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:14px;padding:21px;margin:24px 0}.bar,footer{padding:15px 22px}.bar{background:#e1f5ee;color:#10584e}.bar label,.row label{display:flex;align-items:center}input[type=checkbox]{width:20px;height:20px;accent-color:#087567}.row{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;padding:11px 23px;border-top:1px solid #e6edf3;gap:12px}.row button{justify-self:start;padding:7px 13px;color:#08685c;background:#f5fcfa;font-size:13px}.row span{text-align:right;color:#8c4350}.row:has(:checked) span{color:#097263}.row:hover{background:#f8fafc}footer{position:sticky;bottom:8px;margin-top:14px;box-shadow:0 -4px 24px #10294712}dialog{padding:32px;text-align:center;width:min(92%,380px);color:inherit}dialog::backdrop{background:#10294788}dialog h1{color:#087567;font-size:48px}#empty{text-align:center;padding:45px 12px}
+@media(max-width:760px){#login{display:block}.hero{padding:25px}.hero h1{font-size:26px;margin:22px 0 0}.campus{display:none}form{padding:36px 0}main{padding:0 10px}.row{padding:10px;grid-template-columns:86px auto auto;gap:5px;font-size:12px}.row button{font-size:11px;padding:5px}.row label{font-size:12px;gap:3px}footer{font-size:13px;padding:12px}footer button.primary{padding:12px}.filters{padding:12px;gap:8px}header .brand{font-size:18px}}
+
+.tools,nav,.entry{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:15px 0}
+.tools input,.entry strong{flex:1}
+nav button.selected{background:#102947;color:white}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.metric{padding:16px 20px;font-size:13px;font-weight:600}
+.metric b{display:block;font-size:28px}
+.alert,.row.alert label{color:#b22e44}
+#trend{padding:20px;margin:14px 0}
+.track{height:10px;background:#dce7ef;border-radius:6px;flex:1;min-width:50px}
+.track div{background:#14a388;border-radius:6px;height:100%}
+#panel{padding:10px 22px}
+.entry{border-bottom:1px solid #8299a433;padding-bottom:12px}
+#passwordBox{overflow:auto}#passwordBox form{width:100%;padding:0;display:grid;gap:12px}
+.dark{color-scheme:dark;background:#091726;color:#e3edf7}
+.dark :is(.card,footer,dialog,input,select,button,#login){background:#152b41;color:#e3edf7;border-color:#39516a}
+.dark :is(.bar,.row:hover){background:#213e54;color:white}
+.dark :is(.primary,.selected){background:#097667}
+.dark :is(small,p){color:#c2d5e4}
+.dark :is(.eyebrow,.row:has(:checked) span,dialog h1){color:#83e6ca}
+.dark :is(.alert,.alert label,.row span,#error){color:#ff98a7}
+.dark .row{border-color:#39516a}
+@media(max-width:650px){nav button,header button{padding:8px;font-size:13px}.tools input{width:100%}.row label{overflow-wrap:anywhere}.metric{padding:12px}}
+#rosterBox{overflow:auto;text-align:left}
+#rosterForm{width:100%;padding:0}
+#rosterForm .primary{margin:0}
+#rosterError{min-height:26px;margin:8px 0}
+</style>
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 32 32"><path d="M1 11L16 4 31 11 16 18Z M7 15V23Q16 30 25 23V15 M30 11V22" stroke="currentColor" stroke-width="2" fill="none"/></symbol></svg>
+<div id="login" hidden><div class="hero"><div class="brand"><svg class="logo"><use href="#mark"/></svg>CBIT</div>
+<h1>Chaitanya Bharathi<br>Institute of<br><span>Technology</span></h1>
+<svg class="campus" viewBox="0 0 660 315" fill="none" stroke="#93e6d1" stroke-width="1.4" aria-hidden="true">
+<defs><pattern id="windows" width="38" height="48" patternUnits="userSpaceOnUse"><path d="M8 40V9H30V40ZM19 9V40M8 22H30M4 44H34"/></pattern><g id="pillar"><path d="M0 0H24V7H0ZM4 7V114H20V7M9 7V114M15 7V114M0 114H24V122H0Z"/></g></defs>
+<circle cx="330" cy="213" r="197" opacity=".14" fill="#81e7ca"/><circle cx="330" cy="213" r="214" opacity=".28"/>
+<g opacity=".65"><path fill="url(#windows)" d="M-8 143H212V287H-8ZM448 143H668V287H448Z"/><path d="M0 136H210M450 136H660M0 129H200M460 129H660M0 294H660M0 303H660M179 135L330 56 481 135Z M201 129L330 65 459 129Z M192 135V149H468V135M192 271H468V280H192ZM182 280H478V288H182ZM330 56V9L376 18 330 29"/><circle cx="330" cy="102" r="18"/><path d="M330 90V102L340 106M302 271V213A28 28 0 0 1 358 213V271M330 185V271"/>
+<use href="#pillar" x="201" y="149"/><use href="#pillar" x="254" y="149"/><use href="#pillar" x="382" y="149"/><use href="#pillar" x="435" y="149"/></g></svg></div>
+<form id="auth"><div class="eyebrow">FACULTY PORTAL</div><h1>Welcome back</h1><p>Sign in to manage B.Tech attendance.</p>
+<label>Faculty ID<input id="uid" autocomplete="username" required placeholder="Enter your faculty ID"></label>
+<label for="pw">Password</label><div class="pass"><input id="pw" type="password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" id="show">Show</button></div>
+<div id="error" role="alert"></div><button class="primary">Sign in &nbsp; →</button><small>Access is limited to registered faculty.</small></form></div>
+<div id="portal" hidden><header><div class="brand"><svg class="logo"><use href="#mark"/></svg>CBIT</div><div><strong id="who"></strong> &nbsp; <button id="theme">Dark mode</button> <button id="passwordBtn">Change password</button> <button id="logout">Sign out</button></div></header>
+<main><div class="eyebrow">B.TECH &nbsp; / &nbsp; FACULTY PORTAL</div><h1>Attendance register</h1>
+<div class="card filters" id="filters"><label>Year<select id="year"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>Final year</option></select></label><label>Semester<select id="sem"></select></label><label>Branch<select id="branch"><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option></select></label><label>Section<select id="section"><option>A</option><option>B</option><option>C</option></select></label><label>Subject<select id="subject"><option>General</option></select></label><label>Date<input type="date" id="day"></label><label>Period<select id="period"></select></label></div>
+<div id="stats"></div>
+<nav><button class="selected">Register</button><button>Dashboard</button><button>Below 75%</button><button>History</button><button>Students</button></nav>
+<div class="tools"><input id="search" type="search" placeholder="Search roll number" aria-label="Search roll number"><button id="newSubject">+ Subject</button><button id="excel">Download Excel</button></div>
+<div id="panel" class="card" hidden></div>
+<div id="register" class="card"><div class="bar"><strong id="title"></strong><label><input type="checkbox" id="all">Mark all present</label></div><div id="rows"></div></div>
+<footer><strong id="summary"></strong><span id="state" role="status"></span><button class="primary" id="save">Save attendance</button></footer></main></div>
+<dialog id="rosterBox" aria-labelledby="rosterHeading"><form id="rosterForm">
+<div class="eyebrow" id="rosterClass"></div>
+<h2 id="rosterHeading"></h2>
+<label id="rollLabel">Roll number<input id="rollInput" required minlength="3" maxlength="24" autocomplete="off" placeholder="e.g. DEMO-A-001"></label>
+<p id="rosterHint"></p>
+<div class="alert" id="rosterError" role="alert"></div>
+<button class="primary" id="rosterSubmit"></button>
+<button type="button" id="rosterCancel">Cancel</button>
+</form></dialog>
+<dialog id="passwordBox"><form id="change"><h2>Change password</h2>
+<input id="old" type="password" required autocomplete="current-password" placeholder="Current password">
+<input id="newPw" type="password" required minlength="12" autocomplete="new-password" placeholder="New password (12+ characters)">
+<input id="repeat" type="password" required autocomplete="new-password" placeholder="Confirm new password">
+<div id="feedback" role="alert"></div><button class="primary">Update password</button>
+<button type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<dialog id="modal"><div class="eyebrow" id="student"></div><h1 id="percent"></h1><p id="details"></p><button class="primary" onclick="this.parentNode.close()">Close</button></dialog>
+<script>
+const $=id=>document.getElementById(id), fields=['subject','sem','branch','section','day','period']
+let dirty=false, data, boxes=[], last={}, busy=false
+async function api(action,body={}){
+ const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const result=await response.json()
+ if(!response.ok){if(response.status===401&&action!=='login'){dirty=false;location.reload()}throw Error(result.error)}
+ return result
+}
+function semesters(){let n=$('year').selectedIndex*2+1;$('sem').replaceChildren(new Option('Sem '+n,n),new Option('Sem '+(n+1),n+1))}
+semesters()
+for(let i=1;i<=8;i++)$('period').add(new Option('Period '+i,i))
+let now=new Date()
+$('day').value=$('day').max=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+$('show').onclick=()=>{$('pw').type=$('pw').type==='password'?'text':'password';$('show').textContent=$('pw').type==='password'?'Show':'Hide'}
+function start({id}){
+ $('login').hidden=!!id;$('portal').hidden=!id
+ if(id){$('who').textContent=id;refresh()}
+}
+$('auth').onsubmit=async e=>{e.preventDefault();try{start(await api('login',{id:$('uid').value.trim(),password:$('pw').value}));$('auth').reset()}catch(err){$('error').textContent=err.message}}
+const discard=()=>!dirty||confirm('Discard unsaved attendance changes?')
+$('logout').onclick=async()=>{if(!busy&&discard()){await api('logout');dirty=false;location.reload()}}
+onbeforeunload=e=>{if(dirty)e.preventDefault()}
+$('filters').onchange=e=>{
+ if(!discard()){e.target.value=last[e.target.id];return}
+ if(e.target.id==='year')semesters()
+ refresh()
+}
+function count(changed=true){
+ let n=boxes.filter(b=>b.checked).length
+ $('summary').textContent=n+' present · '+(boxes.length-n)+' absent'
+ $('all').checked=n>0&&n===boxes.length;$('all').indeterminate=n>0&&n<boxes.length
+ for(let b of boxes)b.closest('.row').lastChild.textContent=b.checked?'Present':'Absent'
+ if(data)stats(n)
+ if(changed){dirty=true;$('state').textContent='Unsaved changes'}
+}
+$('all').onchange=()=>{boxes.forEach(b=>b.checked=$('all').checked);count()}
+function render(){
+ $('rows').replaceChildren()
+ boxes=data.rolls.map(r=>{
+ let row=document.createElement('div');row.className='row'
+ row.innerHTML='<button>Check percentage</button><label><input type="checkbox">'+data.members[r]+'</label><span></span>'
+ if(short(r))row.classList.add('alert')
+ let b=row.querySelector('input');b.value=r;b.checked=data.present.includes(r);b.onchange=()=>count()
+ row.firstChild.onclick=()=>{
+ let [p,t]=data.counts[r]
+ $('student').textContent=data.members[r]+' · SEM '+last.sem
+ $('percent').textContent=t?(100*p/t).toFixed(1)+'%':'—'
+ $('details').textContent=t?'Present for '+p+' of '+t+' saved periods this semester.':'No saved periods this semester.'
+ $('details').textContent=last.subject+' · '+$('details').textContent+' '+recovery(p,t)
+ $('modal').showModal()
+ }
+ $('rows').append(row);return b
+ })
+ count(false)
+ if(!boxes.length)$('rows').innerHTML='<p id="empty">Open Students to add roll numbers for this semester.</p>'
+}
+async function refresh(saving=false){
+ if(busy)return
+ busy=true
+ last=Object.fromEntries([...fields,'year'].map(k=>[k,$(k).value]))
+ let payload={...last}
+ if(saving){payload.present=boxes.filter(b=>b.checked).map(b=>b.value);payload.revision=data.revision;payload.version=data.version}
+ else{dirty=false;data=null;$('panel').replaceChildren();$('stats').replaceChildren();boxes=[];$('rows').replaceChildren();count(false)}
+ $('title').textContent=last.branch+' · Section '+last.section+' · Semester '+last.sem
+ $('state').textContent=saving?'Saving…':'Loading…'
+ document.querySelectorAll('main input,main select,main button').forEach(el=>el.disabled=true)
+ try{
+ data=await api(saving?'save':'load',payload);dirty=false
+ $('subject').replaceChildren(...data.subjects.map(v=>new Option(v,v)))
+ $('subject').value=last.subject=data.subject
+ render();display()
+ $('state').textContent=!boxes.length?'':data.revision?'Saved · '+boxes.length+' students':'New register · '+boxes.length+' students'
+ }catch(err){document.querySelector('footer').hidden=false;$('state').textContent=err.message}
+ finally{busy=false;document.querySelectorAll('main input,main select,main button').forEach(el=>el.disabled=false);$('all').disabled=$('save').disabled=!boxes.length}
+}
+$('save').onclick=()=>{if(boxes.some(b=>b.checked)||confirm('Save everyone as absent?'))refresh(true)}
+let tab=0
+const tabs=[...document.querySelectorAll('nav button')]
+const short=r=>{let [p,t]=data.counts[r];return t>0&&4*p<3*t}
+const recovery=(p,t)=>!t?'':shortfall(p,t)?shortfall(p,t)+' consecutive periods needed to reach 75%.':'75% target met.'
+const shortfall=(p,t)=>Math.max(0,3*t-4*p)
+const matches=r=>data.members[r].includes($('search').value.trim().toUpperCase())
+function stats(n){
+ const total=boxes.length
+ $('stats').innerHTML=[['Register size',total],['Present',n],['Absent',total-n],['Below 75% · saved',data.active.filter(short).length]].map(([label,v],i)=>'<div class="card metric '+(i===3&&v?'alert':'')+'">'+label+'<b>'+v+'</b></div>').join('')
+}
+function add(parent,tag,text,click){
+ const el=document.createElement(tag);el.textContent=text
+ if(click)el.onclick=click
+ parent.append(el);return el
+}
+function selectSubject(name){
+ if(![...$('subject').options].some(o=>o.value===name))$('subject').add(new Option(name,name))
+ $('subject').value=name
+}
+function display(){
+ if(!data)return
+ tabs.forEach((b,i)=>b.classList.toggle('selected',tab===i))
+ $('register').hidden=!!tab
+ document.querySelector('footer').hidden=!!tab&&!dirty
+ $('panel').hidden=!tab
+ $('search').hidden=[1,3].includes(tab)
+ $('all').parentNode.hidden=!!$('search').value
+ for(const b of boxes)b.closest('.row').hidden=!matches(b.value)
+ if(!tab){
+  $('noMatch')?.remove()
+  if(boxes.length&&boxes.every(b=>b.closest('.row').hidden))add($('rows'),'p','No matching roll number.').id='noMatch'
+  return
+ }
+ const panel=$('panel');panel.replaceChildren()
+ add(panel,'h2',tabs[tab].textContent+' · '+(tab===3?'All subjects':tab===4?'Semester '+last.sem:data.subject))
+ function entry(text){
+  const line=add(panel,'div','');line.className='entry';add(line,'strong',text);return line
+ }
+ if(tab===1){
+  let sessions=data.history.filter(h=>h.subject===data.subject)
+  let [p,t]=sessions.reduce(([p,t],h)=>[p+h.attended,t+h.total],[0,0])
+  add(panel,'p',t?(100*p/t).toFixed(1)+'% attendance across '+sessions.length+' saved periods · Latest 7 shown':'Save a period to see attendance trends.')
+  for(const h of sessions.slice(0,7)){
+   let line=entry(h.day+' · P'+h.period)
+   let track=add(line,'div','');track.className='track'
+   let pct=100*h.attended/h.total
+   add(track,'div','').style.width=pct+'%'
+   add(line,'span',pct.toFixed(1)+'%')
+  }
+ }else if(tab===3){
+  const date=add(panel,'input','');date.type='date';date.setAttribute('aria-label','Filter history by date')
+  date.onchange=()=>panel.querySelectorAll('.entry').forEach(line=>line.hidden=!!date.value&&date.value!==line.dataset.day)
+  if(!data.history.length)add(panel,'p','No saved periods yet.')
+  for(const h of data.history){
+   let line=entry(h.day+' · Period '+h.period+' · '+h.subject+' · '+h.attended+'/'+h.total+' present')
+   line.dataset.day=h.day
+   add(line,'button','Open register',()=>{
+    if(!discard())return
+    $('day').value=h.day;$('period').value=h.period;selectSubject(h.subject)
+    $('search').value='';tab=0;refresh()
+   })
+  }
+ }else{
+  if(tab===4){
+   add(panel,'p','Changes apply to this semester and section. Saved periods retain their roster. Add a removed roll number again to restore it.')
+   add(panel,'button','+ Add student',()=>manage(''))
+  }
+  const list=data.active.filter(r=>matches(r)&&(tab===4||short(r)))
+  if(!list.length)add(panel,'p',tab===4?'No matching students.':'No matching students below 75% in saved periods.')
+  for(const r of list){
+   let [p,t]=data.counts[r]
+   let line=entry(data.members[r])
+   if(tab===4){
+    add(line,'button','Edit',()=>manage(r))
+    add(line,'button','Remove',()=>manage(r,true))
+   }else{
+    add(line,'strong',(100*p/t).toFixed(1)+'% · '+p+'/'+t).className='alert'
+    add(line,'span',recovery(p,t))
+   }
+  }
+ }
+}
+tabs.forEach((b,i)=>b.onclick=()=>{tab=i;display()})
+$('search').oninput=display
+$('rosterCancel').onclick=()=>$('rosterBox').close()
+$('rosterBox').oncancel=e=>{if(busy)e.preventDefault()}
+function manage(old,remove=false){
+ if(busy)return
+ const box=$('rosterBox'), input=$('rollInput'), submit=$('rosterSubmit')
+ $('rosterClass').textContent=last.branch+' · Section '+last.section+' · Sem '+last.sem
+ $('rosterHeading').textContent=remove?'Remove '+data.members[old]+'?':old?'Edit student':'Add student'
+ $('rollLabel').hidden=input.disabled=remove
+ input.value=data.members[old]||''
+ $('rosterHint').textContent=remove?'Saved periods will keep this student.':old?'Attendance history follows the updated roll number.':'New students appear in unsaved and future registers.'
+ $('rosterError').textContent=''
+ submit.textContent=remove?'Remove student':old?'Save changes':'Add student'
+ box.showModal()
+ if(!remove)input.select()
+ $('rosterForm').onsubmit=async e=>{
+  e.preventDefault()
+  const value=remove?'':input.value.trim().toUpperCase()
+  if(!remove&&!/^[A-Z0-9-]{3,24}$/.test(value)){
+   $('rosterError').textContent='Use 3–24 letters, digits or hyphens.'
+   return
+  }
+  if(old&&value===data.members[old]){box.close();return}
+  const pending=dirty?new Set(boxes.filter(b=>b.checked).map(b=>b.value)):null
+  busy=submit.disabled=$('rosterCancel').disabled=true
+  try{
+   await api('roster',{...last,old,new:value,version:data.version})
+   box.close()
+   busy=false
+   $('search').value=''
+   await refresh()
+   if(pending&&data){
+    for(const b of boxes)b.checked=pending.has(b.value)
+    count()
+    document.querySelector('footer').hidden=false
+   }
+   if(data)add($('panel'),'p',remove?'Student removed.':value+(old?' updated.':' added.')).setAttribute('role','status')
+  }catch(err){$('rosterError').textContent=err.message}
+  finally{busy=submit.disabled=$('rosterCancel').disabled=false}
+ }
+}
+$('newSubject').onclick=()=>{
+ if(!discard())return
+ let name=prompt('Subject name · saved with its first register')?.trim()
+ if(!name)return
+ if(!/^[a-z0-9][a-z0-9 &().+-]{0,39}$/i.test(name))return alert('Use 1–40 characters, starting with a letter or number.')
+ selectSubject(name);refresh()
+}
+$('excel').onclick=async()=>{
+ if(!data)return
+ try{
+ const res=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(last)})
+ if(!res.ok)throw Error('Export failed. Check your session and try again.')
+ const a=document.createElement('a');a.href=URL.createObjectURL(await res.blob())
+ a.download=['CBIT',last.sem,last.branch,last.section,last.subject].join('-')+'.xlsx';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }catch(e){alert(e.message)}
+}
+function theme(dark){
+ document.body.classList.toggle('dark',dark)
+ $('theme').textContent=dark?'Light mode':'Dark mode'
+ localStorage.setItem('theme',dark?'dark':'light')
+}
+theme(localStorage.getItem('theme')==='dark')
+$('theme').onclick=()=>theme(!document.body.classList.contains('dark'))
+$('passwordBtn').onclick=()=>{$('change').reset();$('feedback').textContent='';$('passwordBox').showModal()}
+$('change').onsubmit=async e=>{
+ e.preventDefault()
+ if($('newPw').value!==$('repeat').value){$('feedback').textContent='Passwords do not match.';return}
+ try{
+ await api('password',{old:$('old').value,new:$('newPw').value})
+ $('change').reset();$('passwordBox').close();alert('Password updated.')
+ }catch(err){$('feedback').textContent=err.message}
+}
+
+api('status').then(start).catch(()=>start({}))
+</script></html>
